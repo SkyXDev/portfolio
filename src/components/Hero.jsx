@@ -1,9 +1,64 @@
 import React from 'react'
+import { motion } from 'framer-motion'
+
+const fadeInUp = {
+	initial:{ opacity: 0, y: -100 }, 
+	animate:{ opacity: 1, y: 0 }, 
+	transition:{ duration: 0.6 }
+}
+const staggerContainer = {
+	animate: {
+		transition: {
+			staggerChildren: 0.1,
+		}
+	}
+}
 
 const Hero = () => {
   return (
-	<div>Hero</div>
+	<motion.section id='home' className='hero' initial={{opacity: 0}} animate={{opacity: 1}} transition={{duration: 0.8, delay: 0.2}}>
+    <div className="hero-container">
+      <motion.div className='hero-content' variants={staggerContainer} initial="initial" animate="animate">
+        <motion.div className='hero-badge'>
+          <span>
+            👋 Hello, we are
+          </span>
+        </motion.div>
+        <motion.h1 className='glitch' variants={fadeInUp} whileHover={{scale: 1.02}} whileTap={{scale: 0.95}}>
+          GestaltWebDesign
+        </motion.h1>
+        <motion.h2 className='hero-subtitle' variants={fadeInUp}>
+          Innovative Web and App Development
+        </motion.h2>
+        <motion.p className='hero-description' variants={fadeInUp}>
+          Crafting stunning websites and powerful application with many years of experience. 
+        </motion.p>
+
+        <motion.div className='cta-buttons' variants={staggerContainer}>
+          <motion.a href='#projects' className='cta-primary' whileHover={{scale: 1.05}} whileTap={{scale: 0.95}}>
+            View my work
+          </motion.a>
+          <motion.a href='#contacts' className='cta-secondary' whileHover={{scale: 1.05}} whileTap={{scale: 0.95}}>
+            Get in touch
+          </motion.a>
+        </motion.div>
+        <motion.div className='social-links' variants={staggerContainer}>
+          <motion.a target='_blank' href='https://github.com/SkyXDev'>
+            <i className="fab fa-github"></i>
+          </motion.a>
+          <motion.a target='_blank'>
+            <i className="fab fa-instagram"></i>
+          </motion.a>
+          <motion.a target='_blank'>
+            <i className="fab fa-facebook"></i>
+          </motion.a>
+        </motion.div>
+      </motion.div>
+    </div>
+  </motion.section>
   )
 }
 
 export default Hero
+
+/*Time 41:59*/ 
